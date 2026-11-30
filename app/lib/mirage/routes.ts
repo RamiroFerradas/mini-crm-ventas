@@ -81,15 +81,16 @@ export function routes(this: MirageServerLike) {
 
   this.put("/opportunities/:id", (schema, request) => {
     const attrs = JSON.parse(request.requestBody);
-    const updated = schema.opportunities.find(request.params.id)?.update(attrs);
+    const opportunity = schema.opportunities.find(request.params.id);
+    opportunity?.update(attrs);
     if (window && window.dispatchEvent) {
       window.dispatchEvent(
         new CustomEvent("mirage:opportunity:updated", {
-          detail: updated?.attrs,
+          detail: opportunity?.attrs,
         }),
       );
     }
-    return updated;
+    return opportunity;
   });
 
   this.del("/opportunities/:id", (schema, request) => {

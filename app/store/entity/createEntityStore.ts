@@ -1,6 +1,6 @@
 import { fakeApi } from "@/lib";
 import { getSocket } from "@/lib/socket";
-import { useSyncStatusStore } from "@/store";
+import { useSyncStatusStore } from "@/store/syncStatus";
 import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
 

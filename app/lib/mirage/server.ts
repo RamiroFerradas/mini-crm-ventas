@@ -7,6 +7,6 @@ export function makeServer() {
   return createServer({
     models,
     seeds,
-    routes,
+    routes: routes as unknown as () => void,
   });
 }

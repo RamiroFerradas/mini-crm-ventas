@@ -18,6 +18,26 @@ Levanta la app Next.js en `http://localhost:3000`.
 
 > Ambos procesos deben estar corriendo al mismo tiempo para que el realtime funcione.
 
+### Con Docker
+
+```bash
+docker compose up --build
+```
+Levanta los dos procesos en contenedores separados: frontend en `http://localhost:3000` y socket.io en `http://localhost:3001`.
+
+Para detenerlo: `docker compose down`. Requiere Docker corriendo y los puertos 3000 y 3001 libres.
+
+El navegador es quien se conecta al socket, por eso la URL se resuelve en build time. Para apuntar a otro host:
+```bash
+NEXT_PUBLIC_SOCKET_URL=https://mi-host:3001 docker compose up --build
+```
+
+**Diferencias con `pnpm dev`:**
+
+- La imagen corre el build de producción (`NODE_ENV=production`), por lo que **MirageJS no arranca** (sólo lo hace en `development`). El sync con `fakeApi` funciona igual porque no depende de Mirage.
+- Los datos viven en el IndexedDB del navegador, no en el contenedor. La app arranca vacía (dashboard en 0) y los datos persisten entre reinicios de Docker mientras uses el mismo navegador.
+- Si cambiás `NEXT_PUBLIC_SOCKET_URL` hay que reconstruir la imagen (`--build`), porque el valor queda fijo en el bundle.
+
 ---
 
 ## Documentación mínima de implementación

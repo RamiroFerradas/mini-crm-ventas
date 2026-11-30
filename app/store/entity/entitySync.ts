@@ -1,7 +1,7 @@
 import { addSyncItem } from "@/db/syncQueueRepo";
 import { fakeApi } from "@/lib";
 import { getSocket } from "@/lib/socket";
-import { useSyncStatusStore } from "@/store";
+import { useSyncStatusStore } from "@/store/syncStatus";
 import { SyncAction, SyncEntity } from "@/db";
 
 type EntityWithId = { id: string };
